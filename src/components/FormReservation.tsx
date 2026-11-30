@@ -17,7 +17,7 @@ export function FormReservation() {
   if (fait) {
     return (
       <div className="carte p-6 max-w-xl">
-        <h2 className="text-2xl font-semibold mb-2">{fait === "option" ? "Option posée" : "Réservation enregistrée"}</h2>
+        <h2 className="text-[30px] mb-2">{fait === "option" ? "Option posée" : "Réservation enregistrée"}</h2>
         <p className="text-sm">Le lot {lot?.numero} est maintenant {fait === "option" ? "en option pendant 7 jours" : "réservé"}.{remise > 5 && " La remise dépasse 5 % : elle a été envoyée au directeur commercial pour validation."}</p>
         <div className="flex gap-3 mt-4"><Link className="btn-primaire" href="/ventes">Retour aux ventes</Link></div>
       </div>
@@ -32,11 +32,11 @@ export function FormReservation() {
         <Champ id="cin" label="CIN" defaut="BE 123456" />
         <div className="flex flex-col gap-1">
           <label htmlFor="source" className="etiquette">Source</label>
-          <select id="source" className="rounded border border-sable-300 px-3 py-2 text-sm bg-white"><option>Bureau de vente</option><option>Site web</option><option>Instagram</option><option>Recommandation</option></select>
+          <select id="source" className="rounded border border-ligne px-3 py-2 text-sm bg-white/[0.05]"><option>Bureau de vente</option><option>Site web</option><option>Instagram</option><option>Recommandation</option></select>
         </div>
         <div className="flex flex-col gap-1 sm:col-span-2">
           <label htmlFor="lot" className="etiquette">Lot</label>
-          <select id="lot" value={lotId} onChange={(e) => setLotId(e.target.value)} className="rounded border border-sable-300 px-3 py-2 text-sm bg-white">
+          <select id="lot" value={lotId} onChange={(e) => setLotId(e.target.value)} className="rounded border border-ligne px-3 py-2 text-sm bg-white/[0.05]">
             <option value="">Choisir un lot disponible</option>
             {projets.map((p) => (
               <optgroup key={p.id} label={p.nom}>
@@ -47,7 +47,7 @@ export function FormReservation() {
         </div>
         <div className="flex flex-col gap-1">
           <label htmlFor="remise" className="etiquette">Remise (%)</label>
-          <input id="remise" type="number" min={0} max={15} step={0.5} value={remise} onChange={(e) => setRemise(Number(e.target.value))} className="rounded border border-sable-300 px-3 py-2 text-sm" />
+          <input id="remise" type="number" min={0} max={15} step={0.5} value={remise} onChange={(e) => setRemise(Number(e.target.value))} className="rounded border border-ligne px-3 py-2 text-sm" />
           <span className="text-xs text-gris">Au-delà de 5 %, validation du directeur commercial.</span>
         </div>
       </div>
@@ -57,7 +57,7 @@ export function FormReservation() {
           <>
             <div className="text-sm">Lot {lot.numero} · {lot.type} · {lot.surface} m²</div>
             <div className="text-sm text-gris num">Prix catalogue {mad(lot.prix)}</div>
-            <div className="text-2xl font-semibold num text-bordeaux-900">{mad(prixNet)}</div>
+            <div className="text-2xl font-semibold num text-creme">{mad(prixNet)}</div>
             <div className="text-sm num">Avance à la réservation (10 %) : {mad(prixNet * 0.1)}</div>
           </>
         ) : <p className="text-sm text-gris">Choisissez un lot.</p>}
@@ -72,7 +72,7 @@ function Champ({ id, label, defaut }: { id: string; label: string; defaut: strin
   return (
     <div className="flex flex-col gap-1">
       <label htmlFor={id} className="etiquette">{label}</label>
-      <input id={id} defaultValue={defaut} className="rounded border border-sable-300 px-3 py-2 text-sm" />
+      <input id={id} defaultValue={defaut} className="rounded border border-ligne px-3 py-2 text-sm" />
     </div>
   );
 }

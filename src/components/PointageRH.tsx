@@ -20,7 +20,7 @@ export function PointageRH() {
     <>
       <div className="flex flex-wrap items-center gap-2 mb-6">
         {[{ id: "tous", nom: "Tous les chantiers" }, ...projets].map((p) => (
-          <button key={p.id} onClick={() => setPid(p.id)} className={`rounded-full border px-4 py-1.5 text-sm ${pid === p.id ? "bg-bordeaux text-white border-bordeaux" : "bg-white border-sable-300"}`}>{p.nom}</button>
+          <button key={p.id} onClick={() => setPid(p.id)} className={`rounded-full border px-4 py-1.5 text-sm ${pid === p.id ? "bg-sable text-profond border-sable" : "bg-white/[0.05] border-ligne"}`}>{p.nom}</button>
         ))}
         <label className="ml-auto flex items-center gap-2 text-sm"><input type="checkbox" checked={detail} onChange={(e) => setDetail(e.target.checked)} /> Voir le détail par jour</label>
         <button onClick={exporter} className="btn-primaire">Exporter pour la paie (CSV)</button>
@@ -34,9 +34,9 @@ export function PointageRH() {
 
       <div className="carte overflow-x-auto">
         <table className="w-full text-sm">
-          <thead className="bg-sable-100 text-left">
+          <thead className="bg-white/[0.03] text-left">
             <tr>
-              <th className="px-4 py-3 etiquette sticky left-0 bg-sable-100">Ouvrier</th>
+              <th className="px-4 py-3 etiquette sticky left-0 bg-fond-2">Ouvrier</th>
               <th className="px-4 py-3 etiquette">Chantier</th>
               <th className="px-3 py-3 etiquette text-right">Travaillés</th>
               <th className="px-3 py-3 etiquette text-right">Absences</th>
@@ -49,15 +49,15 @@ export function PointageRH() {
             {liste.map((o) => {
               const c = compteurs(o);
               return (
-                <tr key={o.id} className="border-t border-sable-300">
-                  <td className="px-4 py-2 sticky left-0 bg-white whitespace-nowrap"><div className="font-medium">{o.nom}</div><div className="text-xs text-gris">{o.metier} · {o.tauxJour} MAD/j</div></td>
+                <tr key={o.id} className="border-t border-ligne">
+                  <td className="px-4 py-2 sticky left-0 bg-fond-2 whitespace-nowrap"><div className="font-medium">{o.nom}</div><div className="text-xs text-gris">{o.metier} · {o.tauxJour} MAD/j</div></td>
                   <td className="px-4 py-2 whitespace-nowrap">{projets.find((p) => p.id === o.projetId)!.nom}</td>
                   <td className="px-3 py-2 num text-right">{c.travailles}</td>
                   <td className={`px-3 py-2 num text-right ${c.absences >= 4 ? "text-derive font-semibold" : ""}`}>{c.absences}</td>
                   <td className="px-3 py-2 num text-right">{c.conges}</td>
                   <td className="px-3 py-2 num text-right whitespace-nowrap">{mad(c.cout)}</td>
                   {detail && o.presences.map((x, k) => (
-                    <td key={k} className="px-0.5 py-2 text-center"><span className={`inline-block h-5 w-5 rounded-sm text-[10px] leading-5 ${x === "P" ? "bg-ok/15 text-ok" : x === "A" ? "bg-derive/15 text-derive" : "bg-sable-300 text-encre"}`}>{x}</span></td>
+                    <td key={k} className="px-0.5 py-2 text-center"><span className={`inline-block h-5 w-5 rounded-sm text-[10px] leading-5 ${x === "P" ? "bg-ok/15 text-ok" : x === "A" ? "bg-derive/15 text-derive" : "bg-sable/25 text-sable"}`}>{x}</span></td>
                   ))}
                 </tr>
               );

@@ -18,12 +18,12 @@ export default async function PageProjet({ params }: { params: Promise<{ id: str
 
   return (
     <>
-      <div className="text-sm mb-2"><Link href="/projets" className="text-bordeaux underline">Projets</Link> / {p.nom}</div>
+      <div className="text-sm mb-2"><Link href="/projets" className="text-sable underline">Projets</Link> / {p.nom}</div>
       <EnTete titre={p.nom} sousTitre={`${p.quartier} · ${p.usage} · ${p.statut} · livraison prévue ${p.livraisonPrevue}`}>
         <Pastille t={t.trajectoire} />
       </EnTete>
 
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+      <div className="carte p-6 grid grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
         <Kpi label="Avancement" valeur={`${p.avancement} %`} detail={`prévu ${p.avancementPrevu} %`} />
         <Kpi label="Lots vendus" valeur={`${t.nbVendus} / ${t.nbLots}`} detail={pct(t.pctVendu)} />
         <Kpi label="Chiffre d'affaires vendu" valeur={mmad(t.caVendu)} detail={`sur ${mmad(t.ca)} au total`} />
@@ -31,13 +31,13 @@ export default async function PageProjet({ params }: { params: Promise<{ id: str
       </div>
 
       <section className="mb-10">
-        <h2 className="text-2xl font-semibold mb-4">Grille des lots</h2>
+        <h2 className="text-[30px] mb-4">Grille des lots</h2>
         <GrilleLots lots={lp} batiments={p.batiments} clients={cl} />
       </section>
 
       <section>
-        <h2 className="text-2xl font-semibold mb-4">Planning et jalons</h2>
-        <div className="carte divide-y divide-sable-300">
+        <h2 className="text-[30px] mb-4">Planning et jalons</h2>
+        <div className="carte divide-y divide-ligne">
           {p.jalons.map((j) => (
             <div key={j.nom} className="grid grid-cols-1 sm:grid-cols-[1fr_200px_120px] gap-2 sm:gap-6 px-5 py-3 items-center">
               <div className="font-medium">{j.nom}</div>

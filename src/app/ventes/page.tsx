@@ -5,7 +5,7 @@ import { EnTete } from "@/components/ui";
 export default function Ventes() {
   return (
     <>
-      <EnTete titre="Ventes et clients" sousTitre="Du premier contact à l'acte définitif, tous programmes confondus.">
+      <EnTete titre="Ventes et" accent="clients" sousTitre="Du premier contact à l'acte définitif, tous programmes confondus.">
         <Link href="/ventes/reservation" className="btn-primaire">Nouveau prospect</Link>
       </EnTete>
       <div className="overflow-x-auto pb-2">
@@ -25,7 +25,7 @@ export default function Ventes() {
                       <div className="font-semibold">{c.nom}</div>
                       <div className="text-xs text-gris">{projet(c.projetId)?.nom}{l ? ` · lot ${l.numero}` : ""}</div>
                       <div className="text-xs mt-1 num">{l ? mad(l.prix) : `Budget ${mad(c.budget)}`}</div>
-                      <div className="text-xs mt-2 text-bordeaux">{c.prochaineAction}</div>
+                      <div className="text-xs mt-2 text-sable">{c.prochaineAction}</div>
                     </Link>
                   );
                 })}

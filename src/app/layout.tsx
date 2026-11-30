@@ -14,14 +14,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@400;500;600&display=swap"
         />
       </head>
       <body>
-        <Nav />
-        <main className="lg:pl-64">
-          <div className="mx-auto max-w-6xl px-4 sm:px-8 py-8">{children}</div>
-        </main>
+        <div className="ambiance" aria-hidden="true"><i /><i /><i /></div>
+        <div className="relative z-10">
+          <Nav />
+          <main className="lg:pl-[296px]">
+            <div className="mx-auto max-w-6xl px-4 sm:px-8 py-8 lg:py-10">{children}</div>
+          </main>
+        </div>
       </body>
     </html>
   );

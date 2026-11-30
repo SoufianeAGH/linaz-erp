@@ -17,7 +17,7 @@ export default async function FicheClient({ params }: { params: Promise<{ id: st
 
   return (
     <>
-      <div className="text-sm mb-2"><Link href="/ventes" className="text-bordeaux underline">Ventes</Link> / {c.nom}</div>
+      <div className="text-sm mb-2"><Link href="/ventes" className="text-sable underline">Ventes</Link> / {c.nom}</div>
       <EnTete titre={c.nom} sousTitre={`${p.nom} · suivi par ${c.commercial} · source : ${c.source}`}>
         <div className="flex gap-2 flex-wrap">
           <button className="btn-secondaire" type="button">Générer le contrat de réservation</button>
@@ -27,7 +27,7 @@ export default async function FicheClient({ params }: { params: Promise<{ id: st
 
       <ol className="flex flex-wrap gap-2 mb-8">
         {etapes.map((e, i) => (
-          <li key={e} className={`rounded-full px-3 py-1 text-xs border ${i < idxEtape ? "bg-sable-300 border-sable-600" : i === idxEtape ? "bg-bordeaux text-white border-bordeaux" : "bg-white border-sable-300 text-gris"}`}>{e}</li>
+          <li key={e} className={`rounded-full px-3 py-1 text-xs border ${i < idxEtape ? "bg-sable/20 border-sable/40 text-sable" : i === idxEtape ? "bg-sable text-profond border-sable" : "bg-white/[0.05] border-ligne text-gris"}`}>{e}</li>
         ))}
       </ol>
 
@@ -38,10 +38,10 @@ export default async function FicheClient({ params }: { params: Promise<{ id: st
             <dt className="text-gris">Téléphone</dt><dd className="num select-all">{c.telephone}</dd>
             <dt className="text-gris">CIN</dt><dd className="text-gris">à saisir</dd>
             <dt className="text-gris">Budget</dt><dd className="num">{mad(c.budget)}</dd>
-            <dt className="text-gris">Lot</dt><dd>{l ? <Link className="underline text-bordeaux" href={`/projets/${p.id}`}>{l.numero} · {l.type} · {l.surface} m²</Link> : "Aucun lot choisi"}</dd>
+            <dt className="text-gris">Lot</dt><dd>{l ? <Link className="underline text-sable" href={`/projets/${p.id}`}>{l.numero} · {l.type} · {l.surface} m²</Link> : "Aucun lot choisi"}</dd>
             {l && (<><dt className="text-gris">Prix</dt><dd className="num font-semibold">{mad(l.prix)}</dd></>)}
             <dt className="text-gris">Dernière action</dt><dd>{c.derniereAction}</dd>
-            <dt className="text-gris">Prochaine</dt><dd className="text-bordeaux">{c.prochaineAction}</dd>
+            <dt className="text-gris">Prochaine</dt><dd className="text-sable">{c.prochaineAction}</dd>
           </dl>
         </div>
 
@@ -49,13 +49,13 @@ export default async function FicheClient({ params }: { params: Promise<{ id: st
           <div className="px-5 pt-5 etiquette">Échéancier VEFA (modèle d'exemple à valider)</div>
           {l ? (
             <table className="w-full min-w-[560px] text-sm mt-3">
-              <thead className="bg-sable-100 text-left"><tr>{["Étape", "Part", "Montant", "Jalon du chantier", "Statut"].map((h) => <th key={h} className="px-5 py-2 etiquette">{h}</th>)}</tr></thead>
+              <thead className="bg-white/[0.03] text-left"><tr>{["Étape", "Part", "Montant", "Jalon du chantier", "Statut"].map((h) => <th key={h} className="px-5 py-2 etiquette">{h}</th>)}</tr></thead>
               <tbody>
                 {etapesEcheancier.map((e) => {
                   const atteint = e.etape === "Réservation" ? idxEtape >= 3 : p.avancement >= e.seuil;
                   const paye = atteint && (e.etape === "Réservation" || idxEtape >= 4);
                   return (
-                    <tr key={e.etape} className="border-t border-sable-300">
+                    <tr key={e.etape} className="border-t border-ligne">
                       <td className="px-5 py-3 font-medium">{e.etape}</td>
                       <td className="px-5 py-3 num">{e.part * 100} %</td>
                       <td className="px-5 py-3 num">{mad(l.prix * e.part)}</td>
