@@ -1,23 +1,29 @@
 import type { Config } from "tailwindcss";
 
-// Couleurs provisoires : bordeaux et sable, d'après les logos Linaz Living (à confirmer avec la charte).
+// Charte reprise de l'espace partenaires Linaz Living : bordeaux profond, sable, verre dépoli.
 const config: Config = {
   content: ["./src/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
-        bordeaux: { DEFAULT: "#6B1F2E", 50: "#F7EEF0", 100: "#EEDCE0", 700: "#561826", 900: "#3A0F19" },
-        sable: { DEFAULT: "#D6C3A3", 50: "#FBF8F3", 100: "#F3ECDF", 300: "#E4D6BE", 600: "#A88E64" },
-        encre: "#2A2220",
-        gris: "#6E6560",
-        ok: "#2F7A4D",
-        attention: "#B7791F",
-        derive: "#B42318",
+        fond: { DEFAULT: "#17060A", 2: "#22090F", tuile: "#2A0E14" },
+        creme: "#F6EAD0",
+        encre: "#F6EAD0",
+        gris: "rgb(242 229 198 / 0.64)",
+        pale: "rgb(242 229 198 / 0.42)",
+        sable: { DEFAULT: "#F2D9A0", 50: "#FBF3E2", 300: "#E6CFA9", 600: "#C9AE78" },
+        profond: "#3B010B",
+        bordeaux: { DEFAULT: "#7A1D33", 50: "#F7EEF0", 100: "#EEDCE0", 700: "#5E1325", 900: "#3B010B" },
+        ligne: "rgb(242 217 160 / 0.14)",
+        ok: "#8FD0A6",
+        attention: "#E8B86A",
+        derive: "#F0897C",
       },
       fontFamily: {
-        titre: ['"Cormorant Garamond"', "Georgia", "serif"],
-        corps: ['Inter', "system-ui", "sans-serif"],
+        titre: ['"Cormorant Garamond"', '"Times New Roman"', "serif"],
+        corps: ["Montserrat", "system-ui", "-apple-system", '"Segoe UI"', "sans-serif"],
       },
+      borderRadius: { m: "14px", l: "20px", xl2: "28px" },
     },
   },
   plugins: [],

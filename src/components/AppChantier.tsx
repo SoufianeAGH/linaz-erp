@@ -17,21 +17,21 @@ export function AppChantier() {
   const presents = equipe.filter((o) => etat[o.id] === "P").length;
 
   const options: { v: Etat; l: string; c: string }[] = [
-    { v: "P", l: "Présent", c: "bg-ok text-white" },
-    { v: "A", l: "Absent", c: "bg-derive text-white" },
-    ...(demiJournee ? [{ v: "D" as Etat, l: "½ j", c: "bg-attention text-white" }] : []),
+    { v: "P", l: "Présent", c: "bg-ok text-profond" },
+    { v: "A", l: "Absent", c: "bg-derive text-profond" },
+    ...(demiJournee ? [{ v: "D" as Etat, l: "½ j", c: "bg-attention text-profond" }] : []),
   ];
 
   return (
-    <div className="mx-auto w-full max-w-[390px] rounded-[2rem] border-8 border-encre bg-sable-50 shadow-xl overflow-hidden">
-      <div className="bg-bordeaux text-sable-50 px-4 pt-4 pb-3">
-        <div className="flex justify-between text-[11px] text-sable-300"><span>Ven. 27/11 · 7 h 42</span><span>Hors ligne · 2 envois en attente</span></div>
-        <select value={pid} onChange={(e) => { setPid(e.target.value); setEtat({}); setEnvoye(null); }} className="mt-2 w-full bg-bordeaux-700 rounded px-2 py-1.5 text-sm font-semibold" aria-label="Chantier">
+    <div className="mx-auto w-full max-w-[390px] rounded-[2.4rem] border-[10px] border-black/70 bg-fond-2/60 verre shadow-2xl overflow-hidden">
+      <div className="verre-fort border-0 border-b border-ligne text-creme px-4 pt-4 pb-3">
+        <div className="flex justify-between text-[11px] text-gris"><span>Ven. 27/11 · 7 h 42</span><span>Hors ligne · 2 envois en attente</span></div>
+        <select value={pid} onChange={(e) => { setPid(e.target.value); setEtat({}); setEnvoye(null); }} className="mt-2 w-full bg-white/[0.06] border border-ligne rounded-full px-3 py-2 text-sm font-semibold" aria-label="Chantier">
           {projets.map((x) => <option key={x.id} value={x.id}>{x.nom}</option>)}
         </select>
-        <div className="flex mt-3 gap-1 bg-bordeaux-900/40 rounded p-1 text-sm">
+        <div className="flex mt-3 gap-1 bg-black/25 rounded-full p-1 text-sm">
           {(["pointage", "rapport"] as const).map((o) => (
-            <button key={o} onClick={() => { setOnglet(o); setEnvoye(null); }} className={`flex-1 rounded py-1.5 ${onglet === o ? "bg-sable text-bordeaux-900 font-semibold" : ""}`}>{o === "pointage" ? "Pointage" : "Rapport du jour"}</button>
+            <button key={o} onClick={() => { setOnglet(o); setEnvoye(null); }} className={`flex-1 rounded-full py-1.5 ${onglet === o ? "bg-sable text-profond font-semibold" : ""}`}>{o === "pointage" ? "Pointage" : "Rapport du jour"}</button>
           ))}
         </div>
       </div>
@@ -39,7 +39,7 @@ export function AppChantier() {
       <div className="p-4 h-[600px] overflow-y-auto">
         {envoye ? (
           <div className="text-center py-16 px-4">
-            <div className="font-titre text-2xl text-bordeaux-900 mb-2">Enregistré</div>
+            <div className="font-titre text-2xl text-creme mb-2">Enregistré</div>
             <p className="text-sm">{envoye}</p>
             <p className="text-xs text-gris mt-2">Pas de réseau : l'envoi partira automatiquement dès que la connexion revient.</p>
             <button className="btn-secondaire mt-6" onClick={() => setEnvoye(null)}>Modifier</button>
@@ -48,7 +48,7 @@ export function AppChantier() {
           <>
             <div className="flex items-center justify-between mb-3">
               <div className="text-sm"><span className="font-semibold num">{nbMarques}/{equipe.length}</span> ouvriers pointés · <span className="num">{presents}</span> présents</div>
-              <button className="text-xs underline text-bordeaux" onClick={() => setEtat(Object.fromEntries(equipe.map((o) => [o.id, "P"])))}>Tous présents</button>
+              <button className="text-xs underline text-sable" onClick={() => setEtat(Object.fromEntries(equipe.map((o) => [o.id, "P"])))}>Tous présents</button>
             </div>
             <label className="flex items-center gap-2 text-xs text-gris mb-3"><input type="checkbox" checked={demiJournee} onChange={(e) => setDemiJournee(e.target.checked)} /> Autoriser la demi-journée (réglage à valider avec le client)</label>
             <ul className="flex flex-col gap-2">
@@ -59,7 +59,7 @@ export function AppChantier() {
                     <div className="text-xs text-gris">{o.metier}</div>
                   </div>
                   {options.map((op) => (
-                    <button key={op.l} onClick={() => setEtat({ ...etat, [o.id]: op.v })} className={`rounded px-2.5 py-2 text-xs font-medium border ${etat[o.id] === op.v ? op.c + " border-transparent" : "bg-white border-sable-300"}`}>{op.l}</button>
+                    <button key={op.l} onClick={() => setEtat({ ...etat, [o.id]: op.v })} className={`rounded px-2.5 py-2 text-xs font-medium border ${etat[o.id] === op.v ? op.c + " border-transparent" : "bg-white/[0.05] border-ligne"}`}>{op.l}</button>
                   ))}
                 </li>
               ))}
@@ -72,7 +72,7 @@ export function AppChantier() {
           <form className="flex flex-col gap-4" onSubmit={(e) => { e.preventDefault(); setEnvoye(`Rapport du 27/11 pour ${p.nom} avec ${photos.length} photo(s).`); }}>
             <fieldset>
               <legend className="etiquette mb-1">Météo</legend>
-              <div className="flex gap-2">{["Beau", "Nuageux", "Pluie", "Vent fort"].map((m, i) => <label key={m} className="flex-1"><input type="radio" name="meteo" defaultChecked={i === 0} className="peer sr-only" /><span className="block text-center rounded border border-sable-300 py-2 text-xs peer-checked:bg-bordeaux peer-checked:text-white">{m}</span></label>)}</div>
+              <div className="flex gap-2">{["Beau", "Nuageux", "Pluie", "Vent fort"].map((m, i) => <label key={m} className="flex-1"><input type="radio" name="meteo" defaultChecked={i === 0} className="peer sr-only" /><span className="block text-center rounded border border-ligne py-2 text-xs peer-checked:bg-sable peer-checked:text-profond">{m}</span></label>)}</div>
             </fieldset>
             <div>
               <div className="etiquette mb-1">Tâches réalisées (planning du jour)</div>
@@ -80,18 +80,18 @@ export function AppChantier() {
                 <div key={String(t)} className="flex items-center gap-2 mb-2">
                   <input type="checkbox" defaultChecked className="h-4 w-4" aria-label={String(t)} />
                   <span className="flex-1 text-sm">{t}</span>
-                  <input defaultValue={String(q)} inputMode="decimal" className="w-16 rounded border border-sable-300 px-2 py-1 text-sm num text-right" aria-label={`Quantité ${t}`} />
+                  <input defaultValue={String(q)} inputMode="decimal" className="w-16 rounded border border-ligne px-2 py-1 text-sm num text-right" aria-label={`Quantité ${t}`} />
                   <span className="text-xs text-gris w-6">{u}</span>
                 </div>
               ))}
             </div>
             <div>
               <label htmlFor="livraisons" className="etiquette">Livraisons reçues</label>
-              <input id="livraisons" defaultValue="Acier HA12 · 12 t · BL 4471" className="mt-1 w-full rounded border border-sable-300 px-3 py-2 text-sm" />
+              <input id="livraisons" defaultValue="Acier HA12 · 12 t · BL 4471" className="mt-1 w-full rounded border border-ligne px-3 py-2 text-sm" />
             </div>
             <div>
               <label htmlFor="incidents" className="etiquette">Incidents ou blocages</label>
-              <textarea id="incidents" rows={3} defaultValue="Livraison d'acier arrivée avec un jour de retard." className="mt-1 w-full rounded border border-sable-300 px-3 py-2 text-sm" />
+              <textarea id="incidents" rows={3} defaultValue="Livraison d'acier arrivée avec un jour de retard." className="mt-1 w-full rounded border border-ligne px-3 py-2 text-sm" />
             </div>
             <div>
               <div className="etiquette mb-1">Photos</div>

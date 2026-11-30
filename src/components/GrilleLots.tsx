@@ -18,7 +18,7 @@ export function GrilleLots({ lots, batiments, clients }: { lots: Lot[]; batiment
       <div className="min-w-0">
         <div className="flex flex-wrap gap-2 mb-4">
           {(["tous", ...statuts] as const).map((s) => (
-            <button key={s} onClick={() => setFiltre(s)} className={`rounded-full border px-3 py-1 text-xs ${filtre === s ? "bg-bordeaux text-white border-bordeaux" : "bg-white border-sable-300"}`}>
+            <button key={s} onClick={() => setFiltre(s)} className={`rounded-full border px-3 py-1 text-xs ${filtre === s ? "bg-sable text-profond border-sable" : "bg-white/[0.05] border-ligne"}`}>
               {s === "tous" ? "Tous" : libelleStatut[s]} ({s === "tous" ? lots.length : lots.filter((l) => l.statut === s).length})
             </button>
           ))}
@@ -37,7 +37,7 @@ export function GrilleLots({ lots, batiments, clients }: { lots: Lot[]; batiment
                         <button
                           key={l.id}
                           onClick={() => setChoix(l)}
-                          className={`flex-1 min-w-[64px] rounded border px-2 py-1.5 text-left text-xs ${couleurStatut[l.statut]} ${masque ? "opacity-20" : ""} ${choix?.id === l.id ? "ring-2 ring-encre ring-offset-1" : ""}`}
+                          className={`flex-1 min-w-[64px] rounded border px-2 py-1.5 text-left text-xs ${couleurStatut[l.statut]} ${masque ? "opacity-20" : ""} ${choix?.id === l.id ? "ring-2 ring-sable ring-offset-2 ring-offset-fond" : ""}`}
                           aria-label={`Lot ${l.numero}, ${libelleStatut[l.statut]}`}
                         >
                           <div className="font-semibold num">{l.numero}</div>
@@ -57,14 +57,14 @@ export function GrilleLots({ lots, batiments, clients }: { lots: Lot[]; batiment
         </div>
       </div>
 
-      <aside className="carte p-5 h-fit lg:sticky lg:top-6">
+      <aside className="carte verre-fort p-6 h-fit lg:sticky lg:top-6">
         {!choix ? (
           <p className="text-sm text-gris">Cliquez sur un lot pour voir sa fiche, son prix et son acquéreur.</p>
         ) : (
           <div className="flex flex-col gap-3">
             <div>
               <div className="etiquette">Lot</div>
-              <div className="font-titre text-3xl text-bordeaux-900">{choix.numero}</div>
+              <div className="font-titre text-3xl text-creme">{choix.numero}</div>
               <span className={`inline-block mt-1 rounded border px-2 py-0.5 text-xs ${couleurStatut[choix.statut]}`}>{libelleStatut[choix.statut]}</span>
             </div>
             <dl className="grid grid-cols-2 gap-y-2 text-sm">
@@ -75,7 +75,7 @@ export function GrilleLots({ lots, batiments, clients }: { lots: Lot[]; batiment
               <dt className="text-gris">Prix</dt><dd className="num font-semibold">{mad(choix.prix)}</dd>
               <dt className="text-gris">Prix / m²</dt><dd className="num">{mad(Math.round(choix.prix / choix.surface))}</dd>
             </dl>
-            {client && <p className="text-sm">Acquéreur : <Link className="underline text-bordeaux" href={`/ventes/${client.id}`}>{client.nom}</Link></p>}
+            {client && <p className="text-sm">Acquéreur : <Link className="underline text-sable" href={`/ventes/${client.id}`}>{client.nom}</Link></p>}
             {choix.statut === "disponible" && (
               <Link href={`/ventes/reservation?lot=${choix.id}`} className="btn-primaire">Poser une option ou réserver</Link>
             )}

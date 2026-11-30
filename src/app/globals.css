@@ -2,11 +2,35 @@
 @tailwind components;
 @tailwind utilities;
 
-body { @apply bg-sable-50 text-encre font-corps antialiased; }
-h1, h2, h3 { @apply font-titre text-bordeaux-900; }
-.carte { @apply bg-white border border-sable-300 rounded-md; }
-.etiquette { @apply text-[11px] uppercase tracking-wider text-gris font-medium; }
-.num { font-variant-numeric: tabular-nums; }
-.btn { @apply inline-flex items-center justify-center gap-2 rounded px-4 py-2 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bordeaux; }
-.btn-primaire { @apply btn bg-bordeaux text-white hover:bg-bordeaux-700; }
-.btn-secondaire { @apply btn border border-sable-600 text-bordeaux-900 bg-white hover:bg-sable-100; }
+:root { color-scheme: dark; }
+html { background: #17060A; }
+body { @apply bg-fond text-creme font-corps antialiased; font-size: 14px; }
+h1, h2, h3 { @apply font-titre text-creme font-light; letter-spacing: -0.01em; }
+h1 em, h2 em { @apply text-sable italic font-light; }
+
+/* Fond d'ambiance : taches de couleur floues que le verre laisse deviner */
+.ambiance { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; background: radial-gradient(120% 80% at 0% 0%, #2B0B13 0%, #17060A 55%); }
+.ambiance i { position: absolute; border-radius: 9999px; filter: blur(90px); }
+.ambiance i:nth-child(1) { width: 60vw; height: 60vw; left: -15vw; top: -20vw; background: rgba(117, 22, 45, .55); }
+.ambiance i:nth-child(2) { width: 40vw; height: 40vw; right: -10vw; top: 25vh; background: rgba(242, 217, 160, .09); }
+.ambiance i:nth-child(3) { width: 50vw; height: 50vw; left: 30vw; bottom: -30vw; background: rgba(86, 11, 24, .6); }
+@media (prefers-reduced-motion: no-preference) {
+  .ambiance i:nth-child(2) { animation: derive 28s ease-in-out infinite alternate; }
+}
+@keyframes derive { to { transform: translate(-12vw, 10vh); } }
+
+/* Verre dépoli */
+.verre { background: rgba(44, 12, 18, .52); border: 1px solid rgba(242, 217, 160, .16); box-shadow: 0 1px 0 rgba(255,255,255,.06) inset, 0 10px 40px rgba(0,0,0,.4); -webkit-backdrop-filter: blur(26px) saturate(1.5); backdrop-filter: blur(26px) saturate(1.5); }
+.verre-fort { background: rgba(52, 15, 22, .74); border: 1px solid rgba(242, 217, 160, .2); -webkit-backdrop-filter: blur(30px) saturate(1.5); backdrop-filter: blur(30px) saturate(1.5); }
+.carte { @apply verre rounded-l; }
+.sous-carte { @apply rounded-m border border-ligne; background: rgba(242, 217, 160, .035); }
+
+.etiquette { @apply text-[10.5px] uppercase font-semibold text-pale; letter-spacing: .2em; }
+.num { font-variant-numeric: lining-nums tabular-nums; }
+.btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-[13px] font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sable; }
+.btn-primaire { @apply btn bg-sable text-profond hover:bg-sable-300; }
+.btn-secondaire { @apply btn verre text-creme hover:border-sable/40; }
+
+input, select, textarea { @apply bg-white/[0.05] text-creme; }
+select option, select optgroup { background: #22090F; color: #F6EAD0; }
+::selection { background: rgba(242, 217, 160, .3); }

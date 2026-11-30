@@ -40,7 +40,7 @@ export function ImportSheets() {
   if (fini) {
     return (
       <div className="carte p-6 max-w-xl">
-        <h2 className="text-2xl font-semibold mb-2">Import terminé</h2>
+        <h2 className="text-[30px] mb-2">Import terminé</h2>
         <p className="text-sm">{corps.length - inconnus} lignes importées dans « {type} », pour un total de {new Intl.NumberFormat("fr-MA").format(total)} MAD. Les coûts des programmes sont à jour.</p>
         <p className="text-sm text-gris mt-2">La correspondance des colonnes est enregistrée : le prochain import de ce fichier se fera en un clic.</p>
         <button className="btn-secondaire mt-4" onClick={() => { setLignes(null); setFini(false); }}>Importer un autre fichier</button>
@@ -53,7 +53,7 @@ export function ImportSheets() {
       <div className="carte p-5 flex flex-wrap items-end gap-4">
         <div className="flex flex-col gap-1">
           <label htmlFor="type" className="etiquette">Type de fichier</label>
-          <select id="type" value={type} onChange={(e) => setType(e.target.value)} className="rounded border border-sable-300 px-3 py-2 text-sm bg-white">
+          <select id="type" value={type} onChange={(e) => setType(e.target.value)} className="rounded border border-ligne px-3 py-2 text-sm bg-white/[0.05]">
             <option>Dépenses et achats</option><option>Liste des ouvriers</option><option>Stock</option><option>Paie des ouvriers (historique)</option>
           </select>
         </div>
@@ -70,11 +70,11 @@ export function ImportSheets() {
             <div className="px-5 pt-4 etiquette">1. Faites correspondre les colonnes</div>
             <table className="w-full min-w-[720px] text-sm mt-3">
               <thead>
-                <tr className="bg-sable-100">
+                <tr className="bg-white/[0.03]">
                   {lignes[0].map((h, i) => (
                     <th key={i} className="px-4 py-2 text-left align-top">
                       <div className="text-xs text-gris font-normal mb-1">{h}</div>
-                      <select value={map[i]} onChange={(e) => setMap(map.map((m, k) => (k === i ? e.target.value : m)))} className="rounded border border-sable-300 px-2 py-1 text-xs bg-white" aria-label={`Champ pour la colonne ${h}`}>
+                      <select value={map[i]} onChange={(e) => setMap(map.map((m, k) => (k === i ? e.target.value : m)))} className="rounded border border-ligne px-2 py-1 text-xs bg-white/[0.05]" aria-label={`Champ pour la colonne ${h}`}>
                         {champs.map((c) => <option key={c}>{c}</option>)}
                       </select>
                     </th>
@@ -83,7 +83,7 @@ export function ImportSheets() {
               </thead>
               <tbody>
                 {corps.map((r, i) => (
-                  <tr key={i} className="border-t border-sable-300">
+                  <tr key={i} className="border-t border-ligne">
                     {r.map((c, k) => <td key={k} className={`px-4 py-2 ${map[k] === "Ignorer" ? "text-gris line-through" : ""} ${k === iProg && !projets.some((p) => p.nom.toLowerCase() === c.toLowerCase()) ? "text-derive" : ""}`}>{c}</td>)}
                   </tr>
                 ))}
