@@ -27,7 +27,7 @@ export default async function FicheClient({ params }: { params: Promise<{ id: st
 
       <ol className="flex flex-wrap gap-2 mb-8">
         {etapes.map((e, i) => (
-          <li key={e} className={`rounded-full px-3 py-1 text-xs border ${i < idxEtape ? "bg-sable/20 border-sable/40 text-sable" : i === idxEtape ? "bg-sable text-profond border-sable" : "bg-white/[0.05] border-ligne text-gris"}`}>{e}</li>
+          <li key={e} className={`rounded-full px-3 py-1 text-xs border ${i < idxEtape ? "bg-sable/20 border-sable/40 text-sable" : i === idxEtape ? "bg-sable text-profond border-sable" : "bg-white/70 border-ligne text-gris"}`}>{e}</li>
         ))}
       </ol>
 
@@ -49,7 +49,7 @@ export default async function FicheClient({ params }: { params: Promise<{ id: st
           <div className="px-5 pt-5 etiquette">Échéancier VEFA (modèle d'exemple à valider)</div>
           {l ? (
             <table className="w-full min-w-[560px] text-sm mt-3">
-              <thead className="bg-white/[0.03] text-left"><tr>{["Étape", "Part", "Montant", "Jalon du chantier", "Statut"].map((h) => <th key={h} className="px-5 py-2 etiquette">{h}</th>)}</tr></thead>
+              <thead className="bg-bordeaux/[0.04] text-left"><tr>{["Étape", "Part", "Montant", "Jalon du chantier", "Statut"].map((h) => <th key={h} className="px-5 py-2 etiquette">{h}</th>)}</tr></thead>
               <tbody>
                 {etapesEcheancier.map((e) => {
                   const atteint = e.etape === "Réservation" ? idxEtape >= 3 : p.avancement >= e.seuil;

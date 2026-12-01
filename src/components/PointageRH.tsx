@@ -20,7 +20,7 @@ export function PointageRH() {
     <>
       <div className="flex flex-wrap items-center gap-2 mb-6">
         {[{ id: "tous", nom: "Tous les chantiers" }, ...projets].map((p) => (
-          <button key={p.id} onClick={() => setPid(p.id)} className={`rounded-full border px-4 py-1.5 text-sm ${pid === p.id ? "bg-sable text-profond border-sable" : "bg-white/[0.05] border-ligne"}`}>{p.nom}</button>
+          <button key={p.id} onClick={() => setPid(p.id)} className={`rounded-full border px-4 py-1.5 text-sm ${pid === p.id ? "bg-sable text-profond border-sable" : "bg-white/70 border-ligne"}`}>{p.nom}</button>
         ))}
         <label className="ml-auto flex items-center gap-2 text-sm"><input type="checkbox" checked={detail} onChange={(e) => setDetail(e.target.checked)} /> Voir le détail par jour</label>
         <button onClick={exporter} className="btn-primaire">Exporter pour la paie (CSV)</button>
@@ -34,7 +34,7 @@ export function PointageRH() {
 
       <div className="carte overflow-x-auto">
         <table className="w-full text-sm">
-          <thead className="bg-white/[0.03] text-left">
+          <thead className="bg-bordeaux/[0.04] text-left">
             <tr>
               <th className="px-4 py-3 etiquette sticky left-0 bg-fond-2">Ouvrier</th>
               <th className="px-4 py-3 etiquette">Chantier</th>

@@ -18,7 +18,7 @@ export function GrilleLots({ lots, batiments, clients }: { lots: Lot[]; batiment
       <div className="min-w-0">
         <div className="flex flex-wrap gap-2 mb-4">
           {(["tous", ...statuts] as const).map((s) => (
-            <button key={s} onClick={() => setFiltre(s)} className={`rounded-full border px-3 py-1 text-xs ${filtre === s ? "bg-sable text-profond border-sable" : "bg-white/[0.05] border-ligne"}`}>
+            <button key={s} onClick={() => setFiltre(s)} className={`rounded-full border px-3 py-1 text-xs ${filtre === s ? "bg-sable text-profond border-sable" : "bg-white/70 border-ligne"}`}>
               {s === "tous" ? "Tous" : libelleStatut[s]} ({s === "tous" ? lots.length : lots.filter((l) => l.statut === s).length})
             </button>
           ))}

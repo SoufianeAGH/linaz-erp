@@ -8,14 +8,14 @@ export default function Projets() {
       <EnTete titre="Projets et" accent="lots" sousTitre="Choisissez un programme pour voir son planning et la grille de ses lots." />
       <div className="carte overflow-x-auto">
         <table className="w-full min-w-[640px] text-sm">
-          <thead className="bg-white/[0.03] text-left">
+          <thead className="bg-bordeaux/[0.04] text-left">
             <tr>{["Programme", "Usage", "Lots", "Vendus", "Avancement", "Livraison", "Trajectoire"].map((h) => <th key={h} className="px-4 py-3 etiquette">{h}</th>)}</tr>
           </thead>
           <tbody>
             {projets.map((p) => {
               const t = totaux(p);
               return (
-                <tr key={p.id} className="border-t border-ligne hover:bg-white/[0.04]">
+                <tr key={p.id} className="border-t border-ligne hover:bg-bordeaux/[0.03]">
                   <td className="px-4 py-3"><Link href={`/projets/${p.id}`} className="font-semibold text-sable underline-offset-2 hover:underline">{p.nom}</Link><div className="text-xs text-gris">{p.quartier}</div></td>
                   <td className="px-4 py-3">{p.usage}</td>
                   <td className="px-4 py-3 num">{t.nbLots}</td>

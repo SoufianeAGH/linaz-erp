@@ -91,7 +91,7 @@ export default function TableauDeBord() {
                 <Barre valeur={p.avancement} repere={p.avancementPrevu} />
               </Ligne>
               <Ligne titre="Ventes" valeur={pct(t.pctVendu)} detail={`${t.nbVendus} / ${t.nbLots} lots`}>
-                <Barre valeur={t.pctVendu * 100} couleur="bg-sable/60" />
+                <Barre valeur={t.pctVendu * 100} couleur="bg-dore" />
               </Ligne>
               <Ligne titre="Budget" valeur={mmad(t.reel)} detail={`sur ${mmad(t.budget)}`}>
                 <Barre valeur={(t.reel / t.budget) * 100} repere={Math.round((t.prevuADate / t.budget) * 100)} couleur={t.ecart > 0.06 ? "bg-derive" : t.ecart > 0.02 ? "bg-attention" : "bg-ok"} />
@@ -101,7 +101,7 @@ export default function TableauDeBord() {
           </Link>
         ))}
       </div>
-      <p className="text-[11.5px] text-pale mt-6">Le trait clair sur chaque barre marque le niveau prévu à date.</p>
+      <p className="text-[11.5px] text-pale mt-6">Le trait foncé sur chaque barre marque le niveau prévu à date.</p>
     </>
   );
 }

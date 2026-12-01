@@ -16,7 +16,7 @@ export default async function Couts({ searchParams }: { searchParams: Promise<{ 
 
       <div className="flex flex-wrap gap-2 mb-6">
         {projets.map((x) => (
-          <Link key={x.id} href={`/couts?projet=${x.id}`} className={`rounded-full border px-4 py-1.5 text-sm ${x.id === p.id ? "bg-sable text-profond border-sable" : "bg-white/[0.05] border-ligne"}`}>{x.nom}</Link>
+          <Link key={x.id} href={`/couts?projet=${x.id}`} className={`rounded-full border px-4 py-1.5 text-sm ${x.id === p.id ? "bg-sable text-profond border-sable" : "bg-white/70 border-ligne"}`}>{x.nom}</Link>
         ))}
       </div>
 
@@ -34,7 +34,7 @@ export default async function Couts({ searchParams }: { searchParams: Promise<{ 
 
       <div className="carte overflow-x-auto mb-8">
         <table className="w-full min-w-[720px] text-sm">
-          <thead className="bg-white/[0.03] text-left">
+          <thead className="bg-bordeaux/[0.04] text-left">
             <tr>{["Poste", "Budget", "Prévu à date", "Dépensé", "Écart", "Consommation du budget"].map((h) => <th key={h} className="px-4 py-3 etiquette">{h}</th>)}</tr>
           </thead>
           <tbody>

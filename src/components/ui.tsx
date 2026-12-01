@@ -15,10 +15,10 @@ export function Pastille({ t }: { t: Trajectoire }) {
 }
 
 export const couleurStatut: Record<StatutLot, string> = {
-  disponible: "bg-white/[0.04] border-ligne text-creme hover:border-sable/50",
-  option: "bg-attention/15 border-attention/50 text-creme",
-  reserve: "bg-sable/25 border-sable/50 text-creme",
-  vendu: "bg-bordeaux border-bordeaux text-creme",
+  disponible: "bg-white/80 border-ligne text-creme hover:border-sable/50",
+  option: "bg-attention/10 border-attention/50 text-creme",
+  reserve: "bg-dore-clair border-dore text-creme",
+  vendu: "bg-bordeaux border-bordeaux text-profond",
 };
 export const libelleStatut: Record<StatutLot, string> = {
   disponible: "Disponible",
@@ -29,7 +29,7 @@ export const libelleStatut: Record<StatutLot, string> = {
 
 export function Barre({ valeur, repere, couleur = "bg-sable" }: { valeur: number; repere?: number; couleur?: string }) {
   return (
-    <div className="relative h-1.5 w-full rounded-full bg-white/[0.08]">
+    <div className="relative h-1.5 w-full rounded-full bg-bordeaux/10">
       <div className={`h-1.5 rounded-full ${couleur}`} style={{ width: `${Math.min(100, valeur)}%` }} />
       {repere !== undefined && (
         <div className="absolute -top-1 h-3.5 w-0.5 rounded bg-creme/80" style={{ left: `${Math.min(100, repere)}%` }} title={`Prévu : ${repere} %`} />

@@ -32,11 +32,11 @@ export function FormReservation() {
         <Champ id="cin" label="CIN" defaut="BE 123456" />
         <div className="flex flex-col gap-1">
           <label htmlFor="source" className="etiquette">Source</label>
-          <select id="source" className="rounded border border-ligne px-3 py-2 text-sm bg-white/[0.05]"><option>Bureau de vente</option><option>Site web</option><option>Instagram</option><option>Recommandation</option></select>
+          <select id="source" className="rounded border border-ligne px-3 py-2 text-sm bg-white/70"><option>Bureau de vente</option><option>Site web</option><option>Instagram</option><option>Recommandation</option></select>
         </div>
         <div className="flex flex-col gap-1 sm:col-span-2">
           <label htmlFor="lot" className="etiquette">Lot</label>
-          <select id="lot" value={lotId} onChange={(e) => setLotId(e.target.value)} className="rounded border border-ligne px-3 py-2 text-sm bg-white/[0.05]">
+          <select id="lot" value={lotId} onChange={(e) => setLotId(e.target.value)} className="rounded border border-ligne px-3 py-2 text-sm bg-white/70">
             <option value="">Choisir un lot disponible</option>
             {projets.map((p) => (
               <optgroup key={p.id} label={p.nom}>

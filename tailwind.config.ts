@@ -1,23 +1,25 @@
 import type { Config } from "tailwindcss";
 
-// Charte reprise de l'espace partenaires Linaz Living : bordeaux profond, sable, verre dépoli.
+// Charte Linaz Living, version claire : fond ivoire lumineux, verre blanc dépoli, bordeaux et sable.
+// Les noms historiques sont gardés : « creme » est la couleur du texte, « sable » la couleur d'accent.
 const config: Config = {
   content: ["./src/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
-        fond: { DEFAULT: "#17060A", 2: "#22090F", tuile: "#2A0E14" },
-        creme: "#F6EAD0",
-        encre: "#F6EAD0",
-        gris: "rgb(242 229 198 / 0.64)",
-        pale: "rgb(242 229 198 / 0.42)",
-        sable: { DEFAULT: "#F2D9A0", 50: "#FBF3E2", 300: "#E6CFA9", 600: "#C9AE78" },
-        profond: "#3B010B",
+        fond: { DEFAULT: "#F5EFE4", 2: "#FBF8F2", tuile: "#FFFFFF" },
+        creme: "#2B1418",
+        encre: "#2B1418",
+        gris: "rgb(43 20 24 / 0.62)",
+        pale: "rgb(43 20 24 / 0.45)",
+        sable: { DEFAULT: "#7A1D33", 50: "#FBF3E2", 300: "#5E1325", 600: "#C9A46A" },
+        dore: { DEFAULT: "#C9A46A", clair: "#EAD7B0" },
+        profond: "#FFF8EC",
         bordeaux: { DEFAULT: "#7A1D33", 50: "#F7EEF0", 100: "#EEDCE0", 700: "#5E1325", 900: "#3B010B" },
-        ligne: "rgb(242 217 160 / 0.14)",
-        ok: "#8FD0A6",
-        attention: "#E8B86A",
-        derive: "#F0897C",
+        ligne: "rgb(122 29 51 / 0.12)",
+        ok: "#2F7A4D",
+        attention: "#A86A12",
+        derive: "#B42318",
       },
       fontFamily: {
         titre: ['"Cormorant Garamond"', '"Times New Roman"', "serif"],

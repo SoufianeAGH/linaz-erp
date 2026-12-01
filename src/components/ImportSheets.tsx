@@ -53,7 +53,7 @@ export function ImportSheets() {
       <div className="carte p-5 flex flex-wrap items-end gap-4">
         <div className="flex flex-col gap-1">
           <label htmlFor="type" className="etiquette">Type de fichier</label>
-          <select id="type" value={type} onChange={(e) => setType(e.target.value)} className="rounded border border-ligne px-3 py-2 text-sm bg-white/[0.05]">
+          <select id="type" value={type} onChange={(e) => setType(e.target.value)} className="rounded border border-ligne px-3 py-2 text-sm bg-white/70">
             <option>Dépenses et achats</option><option>Liste des ouvriers</option><option>Stock</option><option>Paie des ouvriers (historique)</option>
           </select>
         </div>
@@ -70,11 +70,11 @@ export function ImportSheets() {
             <div className="px-5 pt-4 etiquette">1. Faites correspondre les colonnes</div>
             <table className="w-full min-w-[720px] text-sm mt-3">
               <thead>
-                <tr className="bg-white/[0.03]">
+                <tr className="bg-bordeaux/[0.04]">
                   {lignes[0].map((h, i) => (
                     <th key={i} className="px-4 py-2 text-left align-top">
                       <div className="text-xs text-gris font-normal mb-1">{h}</div>
-                      <select value={map[i]} onChange={(e) => setMap(map.map((m, k) => (k === i ? e.target.value : m)))} className="rounded border border-ligne px-2 py-1 text-xs bg-white/[0.05]" aria-label={`Champ pour la colonne ${h}`}>
+                      <select value={map[i]} onChange={(e) => setMap(map.map((m, k) => (k === i ? e.target.value : m)))} className="rounded border border-ligne px-2 py-1 text-xs bg-white/70" aria-label={`Champ pour la colonne ${h}`}>
                         {champs.map((c) => <option key={c}>{c}</option>)}
                       </select>
                     </th>

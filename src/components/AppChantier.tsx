@@ -23,13 +23,13 @@ export function AppChantier() {
   ];
 
   return (
-    <div className="mx-auto w-full max-w-[390px] rounded-[2.4rem] border-[10px] border-black/70 bg-fond-2/60 verre shadow-2xl overflow-hidden">
+    <div className="mx-auto w-full max-w-[390px] rounded-[2.4rem] border-[10px] border-bordeaux/15 bg-fond-2/60 verre shadow-2xl overflow-hidden">
       <div className="verre-fort border-0 border-b border-ligne text-creme px-4 pt-4 pb-3">
         <div className="flex justify-between text-[11px] text-gris"><span>Ven. 27/11 · 7 h 42</span><span>Hors ligne · 2 envois en attente</span></div>
-        <select value={pid} onChange={(e) => { setPid(e.target.value); setEtat({}); setEnvoye(null); }} className="mt-2 w-full bg-white/[0.06] border border-ligne rounded-full px-3 py-2 text-sm font-semibold" aria-label="Chantier">
+        <select value={pid} onChange={(e) => { setPid(e.target.value); setEtat({}); setEnvoye(null); }} className="mt-2 w-full bg-white/70 border border-ligne rounded-full px-3 py-2 text-sm font-semibold" aria-label="Chantier">
           {projets.map((x) => <option key={x.id} value={x.id}>{x.nom}</option>)}
         </select>
-        <div className="flex mt-3 gap-1 bg-black/25 rounded-full p-1 text-sm">
+        <div className="flex mt-3 gap-1 bg-bordeaux/[0.06] rounded-full p-1 text-sm">
           {(["pointage", "rapport"] as const).map((o) => (
             <button key={o} onClick={() => { setOnglet(o); setEnvoye(null); }} className={`flex-1 rounded-full py-1.5 ${onglet === o ? "bg-sable text-profond font-semibold" : ""}`}>{o === "pointage" ? "Pointage" : "Rapport du jour"}</button>
           ))}
@@ -59,7 +59,7 @@ export function AppChantier() {
                     <div className="text-xs text-gris">{o.metier}</div>
                   </div>
                   {options.map((op) => (
-                    <button key={op.l} onClick={() => setEtat({ ...etat, [o.id]: op.v })} className={`rounded px-2.5 py-2 text-xs font-medium border ${etat[o.id] === op.v ? op.c + " border-transparent" : "bg-white/[0.05] border-ligne"}`}>{op.l}</button>
+                    <button key={op.l} onClick={() => setEtat({ ...etat, [o.id]: op.v })} className={`rounded px-2.5 py-2 text-xs font-medium border ${etat[o.id] === op.v ? op.c + " border-transparent" : "bg-white/70 border-ligne"}`}>{op.l}</button>
                   ))}
                 </li>
               ))}

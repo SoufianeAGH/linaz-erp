@@ -33,7 +33,7 @@ export function Nav() {
               <div className="etiquette px-3 pb-1.5">{g.titre}</div>
               {g.liens.map((l) => (
                 <Link key={l.href} href={l.href} onClick={() => setOuvert(false)}
-                  className={`rounded-full px-3.5 py-2 text-[13px] transition-colors ${actif(l.href) ? "bg-sable text-profond font-semibold" : "text-creme/85 hover:bg-white/[0.06]"}`}>
+                  className={`rounded-full px-3.5 py-2 text-[13px] transition-colors ${actif(l.href) ? "bg-sable text-profond font-semibold" : "text-creme/85 hover:bg-bordeaux/5"}`}>
                   {l.label}
                 </Link>
               ))}
